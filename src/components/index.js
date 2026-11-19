@@ -27,3 +27,7 @@ export { Seeds }            from './common/Seeds';
 export { Settings }         from './common/Settings';
 export { StarField }        from './common/StarField';
 export { Wallet }           from './common/Wallet';
+
+// Offline-first messaging (powered by @oasisomniverse/web4-api/messaging)
+export { OASISMessaging, useOASISMessaging, useOASISMessagingState } from './common/OASISMessaging';
+export { OASISChatWidget } from './common/OASISChatWidget';

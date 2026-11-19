@@ -1,6 +1,6 @@
 {
   "name": "@oasisomniverse/react",
-  "version": "1.2.0",
+  "version": "1.3.0",
   "description": "OASIS Omniverse React UI components",
   "keywords": ["oasis", "omniverse", "react", "components"],
   "author": "NextGen Software Ltd",
@@ -29,7 +29,7 @@
     "bootstrap": "^4.6.0",
     "font-awesome": "^4.7.0",
     "formik": "^2.2.9",
-    "@oasisomniverse/web4-api": "^2.0.13",
+    "@oasisomniverse/web4-api": "^2.1.0",
     "oasis-api": "^0.0.3",
     "react": "^19.2.7",
     "react-bootstrap": "^1.6.3",
