@@ -24,8 +24,15 @@ export default function AvatarConnect({ onLogin, onLogout, sessionKey = SESSION_
       const { OASISClient } = await import('@oasisomniverse/web4-api');
       const oasis = new OASISClient({ baseUrl: apiUrl });
       const result = await oasis.auth.login({ username, password });
-      const karma = await oasis.karma.getKarmaForAvatar({ avatarId: result.avatarId });
-      const sess = { avatarId: result.session?.avatarId, username, jwtToken: result.session?.jwtToken, karma: karma?.result?.karmaScore ?? 0 };
+      const authenticated = result.session;
+      if (result.isError || !authenticated?.avatarId || !authenticated.jwtToken) {
+        throw new Error(result.message || 'Login did not return an avatar session.');
+      }
+      const karma = await oasis.karma.getKarmaForAvatar({ avatarId: authenticated.avatarId });
+      if (karma.isError || typeof karma.result !== 'number') {
+        throw new Error(karma.message || 'Could not load avatar Karma.');
+      }
+      const sess = { avatarId: authenticated.avatarId, username: authenticated.username || username, jwtToken: authenticated.jwtToken, karma: karma.result };
       sessionStorage.setItem(sessionKey, JSON.stringify(sess));
       setSession(sess); setOpen(false);
       onLogin?.(sess);
