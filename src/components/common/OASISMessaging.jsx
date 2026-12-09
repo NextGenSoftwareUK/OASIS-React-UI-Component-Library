@@ -1,5 +1,6 @@
 import React, { useEffect, useMemo, useRef, useSyncExternalStore } from 'react';
 import { messagingFromClient, createMessagingView } from '@oasisomniverse/web4-api/messaging';
+import { messagingEncryption } from './messagingEncryption';
 
 /** Avatar id of the signed-in OASISClient session, unless one is passed explicitly. */
 function resolveAvatarId(client, avatarId) {
@@ -9,10 +10,12 @@ function resolveAvatarId(client, avatarId) {
 /**
  * Creates, starts and disposes an offline-first messaging controller for the signed-in avatar
  * (OASIS SSO / HerzID). Share the result between <OASISMessaging> and <OASISChatWidget>.
+ * End-to-end encryption is 'required' unless `encryption` is 'whenAvailable' or 'off' (local tests only).
  */
-export function useOASISMessaging({ client, avatarId }) {
+export function useOASISMessaging({ client, avatarId, encryption }) {
   const id = resolveAvatarId(client, avatarId);
-  const controller = useMemo(() => (client && id ? messagingFromClient(client, id) : null), [client, id]);
+  const mode = messagingEncryption(encryption);
+  const controller = useMemo(() => (client && id ? messagingFromClient(client, id, { encryption: mode }) : null), [client, id, mode]);
   useEffect(() => {
     if (!controller) return undefined;
     controller.start();
@@ -37,10 +40,11 @@ export function useOASISMessagingState(controller) {
  * Messages are saved locally and sent when the network returns.
  *
  * Props: client (OASISClient, signed in) | controller (shared), avatarId?, theme ('oasis'|'dark'|'light'),
- * resolveName(avatarId), initialConversationId, allowNewConversations, placeholder, style.
+ * resolveName(avatarId), initialConversationId, allowNewConversations, placeholder, style,
+ * encryption ('required' default | 'whenAvailable' | 'off' for local tests; a shared controller keeps its own mode).
  */
-export function OASISMessaging({ client, avatarId, controller: shared, theme = 'oasis', resolveName, initialConversationId, allowNewConversations, placeholder, style }) {
-  const own = useOASISMessaging({ client: shared ? null : client, avatarId });
+export function OASISMessaging({ client, avatarId, controller: shared, encryption, theme = 'oasis', resolveName, initialConversationId, allowNewConversations, placeholder, style }) {
+  const own = useOASISMessaging({ client: shared ? null : client, avatarId, encryption });
   const controller = shared || own;
   const host = useRef(null);
   useEffect(() => {

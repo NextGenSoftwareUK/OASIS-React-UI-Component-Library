@@ -30,4 +30,5 @@ export { Wallet }           from './common/Wallet';
 
 // Offline-first messaging (powered by @oasisomniverse/web4-api/messaging)
 export { OASISMessaging, useOASISMessaging, useOASISMessagingState } from './common/OASISMessaging';
+export { messagingEncryption } from './common/messagingEncryption';
 export { OASISChatWidget } from './common/OASISChatWidget';

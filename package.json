@@ -29,7 +29,7 @@
     "bootstrap": "^4.6.0",
     "font-awesome": "^4.7.0",
     "formik": "^2.2.9",
-    "@oasisomniverse/web4-api": "^2.1.0",
+    "@oasisomniverse/web4-api": "^2.2.0",
     "oasis-api": "^0.0.3",
     "react": "^19.2.7",
     "react-bootstrap": "^1.6.3",
@@ -45,7 +45,8 @@
   "scripts": {
     "start": "vite",
     "build": "vite build",
-    "preview": "vite preview"
+    "preview": "vite preview",
+    "test": "vitest run"
   },
   "engines": {
     "node": "22.x"
@@ -64,8 +65,10 @@
   },
   "devDependencies": {
     "@vitejs/plugin-react": "^4.3.4",
+    "jsdom": "31.0.1",
     "sass": "^1.100.0",
-    "vite": "^6.3.5"
+    "vite": "^6.3.5",
+    "vitest": "5.1.2"
   },
   "publishConfig": {
     "access": "public"
