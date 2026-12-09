@@ -10,9 +10,9 @@ function resolveAvatarId(client, avatarId) {
  * Creates, starts and disposes an offline-first messaging controller for the signed-in avatar
  * (OASIS SSO / HerzID). Share the result between <OASISMessaging> and <OASISChatWidget>.
  */
-export function useOASISMessaging({ client, avatarId }) {
+export function useOASISMessaging({ client, avatarId, encryption }) {
   const id = resolveAvatarId(client, avatarId);
-  const controller = useMemo(() => (client && id ? messagingFromClient(client, id) : null), [client, id]);
+  const controller = useMemo(() => (client && id ? messagingFromClient(client, id, { encryption }) : null), [client, id, encryption]);
   useEffect(() => {
     if (!controller) return undefined;
     controller.start();
@@ -37,17 +37,18 @@ export function useOASISMessagingState(controller) {
  * Messages are saved locally and sent when the network returns.
  *
  * Props: client (OASISClient, signed in) | controller (shared), avatarId?, theme ('oasis'|'dark'|'light'),
- * resolveName(avatarId), initialConversationId, allowNewConversations, placeholder, style.
+ * resolveName(avatarId), initialConversationId, allowNewConversations, placeholder, style,
+ * encryption ('off'|'whenAvailable'|'required'), showSafetyNumbers (the Verify screen in encrypted direct chats; default on).
  */
-export function OASISMessaging({ client, avatarId, controller: shared, theme = 'oasis', resolveName, initialConversationId, allowNewConversations, placeholder, style }) {
-  const own = useOASISMessaging({ client: shared ? null : client, avatarId });
+export function OASISMessaging({ client, avatarId, controller: shared, theme = 'oasis', resolveName, initialConversationId, allowNewConversations, placeholder, style, encryption, showSafetyNumbers }) {
+  const own = useOASISMessaging({ client: shared ? null : client, avatarId, encryption });
   const controller = shared || own;
   const host = useRef(null);
   useEffect(() => {
     if (!host.current || !controller) return undefined;
-    const view = createMessagingView(host.current, controller, { theme, resolveName, initialConversationId, allowNewConversations, placeholder });
+    const view = createMessagingView(host.current, controller, { theme, resolveName, initialConversationId, allowNewConversations, placeholder, showSafetyNumbers });
     return () => view.destroy();
-  }, [controller, theme, resolveName, initialConversationId, allowNewConversations, placeholder]);
+  }, [controller, theme, resolveName, initialConversationId, allowNewConversations, placeholder, showSafetyNumbers]);
   return <div ref={host} style={{ height: '100%', minHeight: 360, ...style }} />;
 }
 
