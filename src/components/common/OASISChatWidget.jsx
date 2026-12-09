@@ -1,10 +1,13 @@
 import React, { useState } from 'react';
 import { OASISMessaging, useOASISMessaging, useOASISMessagingState } from './OASISMessaging';
 
-/** Floating chat button with an unread badge that opens <OASISMessaging>. */
-export function OASISChatWidget({ client, avatarId, position = 'bottom-right', defaultOpen = false, theme = 'oasis', resolveName, style }) {
+/**
+ * Floating chat button with an unread badge that opens <OASISMessaging>.
+ * End-to-end encryption is 'required' unless `encryption` is 'whenAvailable' or 'off' (local tests only).
+ */
+export function OASISChatWidget({ client, avatarId, encryption, position = 'bottom-right', defaultOpen = false, theme = 'oasis', resolveName, style }) {
   const [open, setOpen] = useState(defaultOpen);
-  const controller = useOASISMessaging({ client, avatarId });
+  const controller = useOASISMessaging({ client, avatarId, encryption });
   const unread = useOASISMessagingState(controller).conversations.reduce((n, c) => n + c.unreadCount, 0);
   if (!controller) return null;
   const side = position === 'bottom-left' ? { left: 16 } : { right: 16 };
