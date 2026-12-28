@@ -1,4 +1,5 @@
-const API_BASE_URL = import.meta.env.VITE_API_URL || "https://api.oasisweb4.one/api"; //"https://oasisapionode-hseudrexdvbhenhv.canadacentral-01.azurewebsites.net/api";
+import { resolveApiUrl } from "./resolveApiUrl";
+
+const API_BASE_URL = resolveApiUrl(import.meta.env.VITE_API_URL, typeof window === "undefined" ? undefined : window.location);
 
 export default API_BASE_URL;
-
