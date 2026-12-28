@@ -1,7 +1,7 @@
 import { useState } from 'react';
 import { OASISClient } from '@oasisomniverse/web4-api';
 
-export function SearchAvatars() {
+export function SearchAvatars({ apiUrl = 'https://api.web4.oasisomniverse.one' }) {
   const [query, setQuery] = useState('');
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState('');
@@ -12,7 +12,7 @@ export function SearchAvatars() {
     if (!query.trim()) return;
     setLoading(true); setError(''); setResults([]); setSearched(false);
     try {
-      const oasis = new OASISClient({ baseUrl: 'https://api.web4.oasisomniverse.one' });
+      const oasis = new OASISClient({ baseUrl: apiUrl });
       const res = await oasis.avatar?.searchAvatars?.({ searchQuery: query });
       setResults(Array.isArray(res?.result) ? res.result : []);
       setSearched(true);

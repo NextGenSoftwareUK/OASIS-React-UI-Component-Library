@@ -25,7 +25,9 @@ const App = () => (
 );
 ```
 
-All components accept an `apiUrl` prop that defaults to `https://api.web4.oasisomniverse.one`.
+The components that call the API accept an `apiUrl` prop. **If you leave it out they use our public live server, `https://api.web4.oasisomniverse.one`, and users' passwords are sent there.** For dev, staging or your own OASIS, always pass `apiUrl`.
+
+The demo app in this repo (not part of the npm package) takes one build-time setting, `VITE_API_URL` (for example `https://your-web4-node/api`; in Docker, `--build-arg VITE_API_URL=...`). Without it the demo calls its own origin; only our public demo at `react.oportal.oasisomniverse.one` defaults to live.
 
 ---
 
